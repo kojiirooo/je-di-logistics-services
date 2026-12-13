@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JE-DI Logistics Services</title>
+<meta name="description" content="Flexible, local and affordable logistics: deliveries, moving, supplies hauling and business logistics. Request a free quote.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="#home"><img class="logo-img" src="logo.jpg" alt="JE-DI Logistics Services" width="640" height="287"></a>
+  <button class="menu btn o s" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#how">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="btn home-only" href="#quote">Get a Quote</a>
+    <button class="btn q-only" id="myBtn" type="button">My Requests</button>
+    <a class="btn o" id="adminLink" href="#admin" hidden>Admin Dashboard</a>
+  </nav>
+</div></header>
+
+<!-- HOME -->
+<main id="v-home">
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1>Moving what your business needs, simply.</h1>
+      <p class="lead mut" id="heroLead">Flexible, local and affordable logistics for businesses and the public, from a single parcel to a full move.</p>
+      <div class="row"><a class="btn" href="#quote">Request a Quote</a><a class="btn o" href="#quote" data-svc="delivery">Book a Delivery</a></div>
+      <ul class="ticks" id="heroTicks"><li><i data-i="check"></i>Free quotes</li><li><i data-i="check"></i>Local &amp; flexible</li><li><i data-i="check"></i>Negotiable rates</li></ul>
+    </div>
+    <div class="art noest">
+      <img class="ph" id="heroImg" alt="" hidden>
+      <svg viewBox="0 0 480 240" role="img" aria-label="JE-DI delivery truck"><rect x="20" y="196" width="440" height="8" rx="4" fill="#c3c9bc"/><rect x="40" y="40" width="250" height="130" rx="16" fill="#1f2e26"/><rect x="62" y="62" width="140" height="14" rx="7" fill="#eb6230"/><rect x="62" y="88" width="100" height="10" rx="5" fill="#4a5a50"/><path d="M296 76h50c10 0 18 4 24 12l24 32c5 6 8 13 8 22v28H296z" fill="#eb6230"/><path d="M312 90h38c6 0 10 2 13 6l14 20h-65z" fill="#f5f5ef"/><circle cx="110" cy="196" r="30" fill="#1f2e26"/><circle cx="110" cy="196" r="11" fill="#f5f5ef"/><circle cx="352" cy="196" r="30" fill="#1f2e26"/><circle cx="352" cy="196" r="11" fill="#f5f5ef"/></svg>
+      <div class="card hest" hidden><p class="lbl"><span class="dot"></span>Example estimate</p><p class="loc"><i data-i="pin"></i>Pickup → Drop-off</p><p class="big"></p><p class="mut small"></p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="services">
+    <p class="eyebrow">Services</p><h2>Everything your business needs to move</h2>
+    <div class="grid4" id="svcGrid"></div>
+  </section>
+
+  <section class="sec tint"><div class="wrap">
+    <p class="eyebrow">Why JE-DI</p><h2>Logistics that work the way you do</h2>
+    <div class="grid3">
+      <div class="card"><div class="ico"><i data-i="chat"></i></div><h3>Easy to reach</h3><p class="mut">Chat, call or schedule online. We reply fast.</p></div>
+      <div class="card"><div class="ico"><i data-i="store"></i></div><h3>Built for small businesses</h3><p class="mut">Flexible service for any client size, one-off runs or recurring routes.</p></div>
+      <div class="card"><div class="ico"><i data-i="tag"></i></div><h3>Affordable &amp; negotiable</h3><p class="mut">Fair rates, open to discussion. No hidden fees.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap" id="how">
+    <div class="split"><div><p class="eyebrow">How it works</p><h2>Four simple steps, from request to delivery</h2></div><a class="btn" href="#quote">Start a Request</a></div>
+    <div class="grid4">
+      <div class="card"><b class="num">1</b><h3>Request a quote</h3><p class="mut">Tell us what, where and when. It takes about two minutes.</p></div>
+      <div class="card"><b class="num">2</b><h3>Confirm &amp; negotiate</h3><p class="mut">Review the estimate and agree on a fair rate together.</p></div>
+      <div class="card"><b class="num">3</b><h3>Schedule pickup</h3><p class="mut">Choose a date and time slot that works for you.</p></div>
+      <div class="card"><b class="num">4</b><h3>Track &amp; receive updates</h3><p class="mut">Follow your shipment and get a message at every stage.</p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="gallery" hidden>
+    <p class="eyebrow">Our work</p><h2>See JE-DI in action</h2>
+    <div class="gcar">
+      <button class="gnav" id="galPrev" type="button" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="gallery" id="galGrid" tabindex="0" aria-label="Photo gallery"></div>
+      <button class="gnav next" id="galNext" type="button" aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="gdots" id="galDots"></div>
+  </section>
+
+  <section class="sec tint" id="pricing"><div class="wrap">
+    <p class="eyebrow">Pricing</p><h2>Fair rates, always open to discussion</h2>
+    <div class="grid4" id="priceGrid"></div>
+  </div></section>
+
+  <section class="sec dark" id="about"><div class="wrap about">
+    <div class="art2"><img class="ph" id="aboutImg" alt="" hidden><svg viewBox="0 0 300 300" role="img" aria-label="JE-DI delivery crew"><circle cx="150" cy="112" r="34" fill="#4a5a50"/><path d="M112 104a38 38 0 0 1 76 0z" fill="#1f2e26"/><rect x="108" y="100" width="92" height="8" rx="4" fill="#1f2e26"/><path d="M92 172q0-22 22-22h72q22 0 22 22v80H92z" fill="#eb6230"/><rect x="143" y="150" width="14" height="102" fill="#e8ebe0"/><rect x="100" y="206" width="100" height="72" rx="8" fill="#1f2e26"/><rect x="100" y="206" width="100" height="14" rx="6" fill="#4a5a50"/><rect x="143" y="220" width="14" height="58" fill="#e8ebe0"/></svg></div>
+    <div><p class="eyebrow">About us</p><h2>Local logistics you can count on</h2><p class="lead light">Flexible, affordable service for local businesses and households.</p><div class="stats" id="stats"></div></div>
+  </div></section>
+
+  <section class="dark cta" id="contact"><div class="wrap split">
+    <div><h2>Ready to move? Talk to us.</h2><p class="light" id="ctaText">Chat with us now or book a call. We reply fast.</p></div>
+    <div class="row"><button class="btn" type="button" id="chatNow">Chat Now</button><a class="btn w" id="callBtn" href="#quote">Get a Quote</a></div>
+  </div></section>
+</main>
+
+<!-- QUOTE -->
+<main id="v-quote" class="wrap qpage" hidden>
+  <h1 class="qh">Request a Quote / Book a Service</h1>
+  <p class="mut">Tell us what you need moved, we’ll confirm the details and send a fair, negotiable quote.</p>
+  <div class="qgrid">
+    <form id="qForm" novalidate>
+      <section class="card"><h3 class="stp"><b>1</b><span class="lbl">Service</span></h3><div class="opts" id="svcOpts"></div></section>
+      <section class="card"><h3 class="stp"><b>2</b><span class="lbl">Pickup &amp; drop-off</span></h3>
+        <div class="two"><label>Pickup address<input id="from" autocomplete="street-address" placeholder="Street, barangay, city"></label><label>Drop-off address<input id="to" placeholder="Street, barangay, city"></label></div>
+        <label>Distance in km (optional, for a closer estimate)<input id="km" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 12.4"></label></section>
+      <section class="card"><h3 class="stp"><b>3</b><span class="lbl">Date &amp; time</span></h3>
+        <div class="dt">
+          <div class="cal"><div class="calh"><button type="button" id="calPrev" aria-label="Previous month"><i data-i="left"></i></button><strong id="calT"></strong><button type="button" id="calNext" aria-label="Next month"><i data-i="right"></i></button></div>
+            <div class="wk"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="days" id="calG"></div></div>
+          <div><p class="small">Available times</p><div class="times" id="times"></div><p class="small mut" id="dateLbl">Choose a date</p></div>
+        </div></section>
+      <section class="card"><h3 class="stp"><b>4</b><span class="lbl">Details &amp; contact</span></h3>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input id="hp" tabindex="-1" autocomplete="off"></label></div>
+        <label>Item details<textarea id="details" rows="4" placeholder="What are we moving? Size, quantity, floors, special items…"></textarea></label>
+        <div class="two"><label>Name<input id="name" placeholder="Full name" autocomplete="name"></label><label>Phone / Email<input id="qContact" placeholder="09XX XXX XXXX or name@email.com" autocomplete="tel"></label></div>
+        <label class="consent"><input type="checkbox" id="consent"><span>I agree that JE-DI Logistics may contact me about this request and store the details I entered. See the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+        <div class="row"><button class="btn" type="submit">Send Request</button><span class="mut small">We usually reply within 2 hours.</span></div>
+        <p class="err" id="qErr" role="alert"></p>
+        <p class="mut small" id="draftNote" hidden>We restored your unfinished request. <button class="link" type="button" id="clearDraft">Start over</button></p></section>
+    </form>
+    <aside class="qright">
+      <section class="card sum"><p class="lbl">Request summary</p>
+        <dl><dt>Service</dt><dd id="sSvc"></dd><dt>Date</dt><dd id="sDate"></dd><dt>Route</dt><dd id="sRoute"></dd><dt>Distance</dt><dd id="sKm"></dd></dl>
+        <div class="estbox"><p class="lbl">Estimate · Negotiable</p><p class="big" id="sEst"></p><p class="mut small" id="sNote"></p></div></section>
+      <div id="chatSlot"><section class="card chat" id="chat" aria-label="Live chat">
+        <div class="chd"><span class="lbl">Live chat · Support</span><span class="on off" id="chatStatus"><i></i><span>Offline</span></span></div>
+        <div id="log" aria-live="polite"></div>
+        <form id="chatF">
+          <div id="chatWho">
+            <input id="chatName" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="60">
+            <input id="chatContact" placeholder="Phone number or email" aria-label="Phone number or email" autocomplete="tel" maxlength="120">
+            <p class="small mut">So we can reply even if you close this page. <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></p>
+          </div>
+          <p class="cerr" id="chatErr" role="alert" hidden></p>
+          <input id="chatIn" placeholder="Type a message" aria-label="Message" autocomplete="off" maxlength="1000"><button class="btn d" type="submit">Send</button>
+        </form>
+      </section></div>
+    </aside>
+  </div>
+</main>
+
+<!-- ADMIN -->
+<main id="v-admin" hidden>
+  <div class="login" id="login"><form class="card" id="loginF"><img class="logo-img login-logo" src="logo.jpg" alt="JE-DI Logistics Services" width="640" height="287"><h3>JE-DI Admin</h3><label>Email<input id="aemail" type="email" autocomplete="username"></label>
+    <label>Password<input id="apass" type="password" autocomplete="current-password"></label><button class="btn" type="submit">Sign in</button><p class="err" id="pinErr" role="alert"></p><a class="small" href="#home">Back to website</a></form></div>
+  <div class="adm" id="shell" hidden>
+    <aside id="side">
+      <div class="sbrand"><img class="logo-img" src="logo.jpg" alt="JE-DI Logistics Services" width="640" height="287"><p class="lbl">Admin</p></div>
+      <button data-s="dashboard"><i data-i="grid"></i>Dashboard</button>
+      <button data-s="bookings"><i data-i="clip"></i>Bookings</button>
+      <button data-s="clients"><i data-i="users"></i>Clients</button>
+      <button data-s="schedule"><i data-i="cal"></i>Schedule</button>
+      <button data-s="messages"><i data-i="chat"></i>Messages<span class="badge" id="badge" hidden></span></button>
+      <button data-s="records"><i data-i="folder"></i>Records</button>
+      <button data-s="settings"><i data-i="sliders"></i>Settings</button>
+      <a class="sview" href="#home"><i data-i="globe"></i>View Website</a>
+    </aside>
+    <section id="main"></section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="fgrid">
+    <div class="fbrand">
+      <a class="logo" href="#home"><img class="logo-img" src="logo.jpg" alt="JE-DI Logistics Services" width="640" height="287"></a>
+      <p class="ftag">Flexible, local and affordable logistics for businesses and the public, from a single parcel to a full move.</p>
+      <p class="farea" id="fArea" hidden></p>
+    </div>
+    <div class="fcol">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Services</h4>
+      <ul id="fServices"></ul>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <ul class="fcontact" id="fContact" hidden></ul>
+      <p class="fempty" id="fEmpty">Chat with us or send a quote request and we will get back to you.</p>
+    </div>
+  </div>
+  <div class="fbar">
+    <p class="copy">© 2026 JE-DI Logistics</p>
+    <div class="flegal"><span id="fLinks"></span></div>
+  </div>
+</div></footer>
+
+<button class="pill" id="pill" type="button"><i data-i="chat"></i>Chat with us<span class="dot off" id="pillDot" title="Offline"></span></button>
+<div id="chatFloat" hidden><button class="x" id="chatX" type="button" aria-label="Close chat">×</button></div>
+<div id="tsBox" aria-live="polite"></div>
+<input type="file" id="phFile" accept="image/jpeg,image/png,image/webp" hidden>
+<div class="modal" id="modal" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
