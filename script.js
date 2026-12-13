@@ -25,7 +25,7 @@
     // The values here are only used until the admin saves their own.
     supabaseUrl: 'https://mipundgkoilklqhlbsrg.supabase.co',              // e.g. https://abcdxyz.supabase.co
     supabaseKey: 'sb_publishable_taZ-6PZBqcGdzfBqnWltEw_mkdRsh7g',              // the "anon" / "publishable" key
-    turnstileSiteKey: '',         // Cloudflare Turnstile SITE key (public). Blank = human check off.
+    turnstileSiteKey: '0x4AAAAAAGuExfJHt_3aH81m',         // Cloudflare Turnstile SITE key (public). Blank = human check off.
     serviceArea: '',              // e.g. 'Rizal & Metro Manila'
     phone: '',
     email: '',
