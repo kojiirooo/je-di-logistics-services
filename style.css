@@ -432,6 +432,7 @@ nav a:not(.btn):hover {
 }
 
 .b {
+  align-self: flex-start;
   max-width: 85%;
   padding: 10px 14px;
   border-radius: 16px;
