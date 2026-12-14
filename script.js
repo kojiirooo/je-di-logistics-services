@@ -573,7 +573,7 @@
 
   /* ---- Static content (home page + footer) ---- */
   function renderStaticContent() {
-    $$('[data-i]').forEach(el => {
+    $$('i[data-i]').forEach(el => {
       el.classList.add('ic');
       el.innerHTML = icon(el.dataset.i);
     });
