@@ -1050,17 +1050,25 @@
     renderChatLog();
   }
 
+  let threadFetchPending = false;
   async function fetchThread() {
+    if (threadFetchPending) return;
     if (!sb || !(await ensureSession()) || !sessionId) return;
-    const { data, error } = await sb.rpc('get_thread', { p_session: sessionId });
-    if (error || !data) return;
-    if (data.length === chat.length) return;      // nothing new
-    chat = data.map(m => ({
-      w: m.sender === 'customer' ? 'me' : 'team',
-      x: m.body,
-      t: new Date(m.created_at).getTime()
-    }));
-    renderChatLog();
+    threadFetchPending = true;
+    try {
+      const { data, error } = await sb.rpc('get_thread', { p_session: sessionId });
+      if (error || !data) return;
+      const next = data.map(m => ({
+        w: m.sender === 'customer' ? 'me' : 'team',
+        x: m.body,
+        t: new Date(m.created_at).getTime()
+      }));
+      if (next.length === chat.length && next.every((m, i) => m.w === chat[i].w && m.x === chat[i].x && m.t === chat[i].t)) return;
+      chat = next;
+      renderChatLog();
+    } finally {
+      threadFetchPending = false;
+    }
   }
   async function sendChatMessage(e) {
     e.preventDefault();
@@ -1144,10 +1152,14 @@
     $('#chatX').addEventListener('click', () => toggleChat(false));
     $('#chatNow').addEventListener('click', () => toggleChat(true));
 
-    // Pick up admin replies while the chat is open
+    // Pick up admin replies while the chat is open, and refresh immediately on return.
     setInterval(() => {
       if (document.visibilityState === 'visible' && chatVisible()) fetchThread();
-    }, 8000);
+    }, 3000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && chatVisible()) fetchThread();
+    });
+    window.addEventListener('focus', () => { if (chatVisible()) fetchThread(); });
   }
 
   /* =====================================================================
@@ -1212,6 +1224,18 @@
     bookings = b.data.map(fromRow);
     allMsgs = m.data;
     return true;
+  }
+
+  async function refreshAdminMessages() {
+    const { data, error } = await sb.from('messages')
+      .select('*').order('created_at', { ascending: true }).limit(2000);
+    if (error || !data) return false;
+    const changed = data.length !== allMsgs.length || data.some((m, i) => {
+      const old = allMsgs[i];
+      return !old || m.id !== old.id || m.body !== old.body || m.sender !== old.sender || m.is_read !== old.is_read;
+    });
+    allMsgs = data;
+    return changed;
   }
 
   async function enterAdmin() {
@@ -1984,6 +2008,14 @@
     if (!admin.ok) return;
 
     const before = $('#chatScroll');
+    const reply = $('#replyIn');
+    const replyState = reply ? {
+      sid: admin.thread,
+      value: reply.value,
+      focused: document.activeElement === reply,
+      start: reply.selectionStart,
+      end: reply.selectionEnd
+    } : null;
     const keep = before ? {
       sid: before.dataset.sid,
       top: before.scrollTop,
@@ -2002,7 +2034,16 @@
       scroller.scrollTop = stay ? keep.top : scroller.scrollHeight;
       admin.stickBottom = false;
     }
-    if (admin.focusReply && $('#replyIn')) $('#replyIn').focus();
+    const nextReply = $('#replyIn');
+    if (nextReply && replyState && replyState.sid === admin.thread) {
+      nextReply.value = replyState.value;
+      if (replyState.focused || admin.focusReply) {
+        nextReply.focus();
+        if (replyState.start !== null && replyState.end !== null) nextReply.setSelectionRange(replyState.start, replyState.end);
+      }
+    } else if (admin.focusReply && nextReply) {
+      nextReply.focus();
+    }
     admin.focusReply = false;
 
     $$('#side [data-s]').forEach(b => b.classList.toggle('act', b.dataset.s === admin.tab));
@@ -2217,12 +2258,13 @@
 
       if (error) { alert('Could not send the reply. Please sign in again and retry.'); return; }
       allMsgs.push(data);
+      input.value = '';
       admin.stickBottom = true;
       admin.focusReply = true;
       renderAdmin();
     });
 
-    // Refresh admin data every 20s (skipped while typing)
+    // Refresh bookings and site data periodically, without disturbing active edits.
     setInterval(async () => {
       if (!admin.ok || document.body.dataset.view !== 'admin' || document.visibilityState !== 'visible') return;
       if (admin.tab === 'settings') return;
@@ -2232,6 +2274,24 @@
         renderAdmin();
       }
     }, 20000);
+    // Check messages more often; re-render only when the message data changed.
+    setInterval(async () => {
+      if (!admin.ok || document.body.dataset.view !== 'admin' || document.visibilityState !== 'visible' || admin.tab === 'settings') return;
+      if (await refreshAdminMessages()) {
+        if (admin.tab === 'messages' && admin.thread) markThreadRead(admin.thread);
+        renderAdmin();
+      }
+    }, 3000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && admin.ok && document.body.dataset.view === 'admin') loadAdminData().then(ok => {
+        if (ok && admin.tab !== 'settings') { renderAdmin(); }
+      });
+    });
+    window.addEventListener('focus', () => {
+      if (admin.ok && document.body.dataset.view === 'admin') loadAdminData().then(ok => {
+        if (ok && admin.tab !== 'settings') { renderAdmin(); }
+      });
+    });
   }
 
   /* =====================================================================
