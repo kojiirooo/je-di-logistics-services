@@ -1650,6 +1650,8 @@
               ${field('facebook', 'Facebook page link', CONFIG.facebook, 'https://www.facebook.com/yourpage', 'url')}
             </div>
             ${field('terms', 'Terms and conditions link (optional)', CONFIG.terms, 'https://... Blank = no Terms link', 'url')}
+            ${field('privacyContact', 'Privacy contact (optional)', CONFIG.privacyContact, 'Blank = uses your email and phone')}
+            ${field('retention', 'How long you keep customer records (optional)', CONFIG.retention, 'e.g. 2 years after your last request')}
           </section>
 
           <section class="card">
