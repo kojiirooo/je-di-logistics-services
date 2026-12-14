@@ -1988,12 +1988,24 @@
     msg.className = 'small';
     msg.textContent = 'Saving…';
 
-    const { data: rows, error } = await sb.from('site_settings')
-      .update({ data, updated_at: new Date().toISOString() }).eq('id', 1).select();
+    let result;
+    try {
+      result = await sb.from('site_settings')
+        .update({ data, updated_at: new Date().toISOString() }).eq('id', 1).select();
+    } catch (error) {
+      fail(`Save failed: ${error && error.message ? error.message : 'The database request could not be completed.'}`);
+      button.disabled = false;
+      return;
+    }
 
     button.disabled = false;
-    if (error || !rows || !rows.length) {
-      fail('Could not save. Check that supabase-patch-2.sql was run, then sign in again.');
+    const { data: rows, error } = result;
+    if (error) {
+      fail(`Save failed: ${error.message || 'The database rejected the update.'}`);
+      return;
+    }
+    if (!rows || !rows.length) {
+      fail('No settings row was updated. Confirm the settings SQL patch was run and you are signed in as an admin.');
       return;
     }
     applySettings(data);
